@@ -1,0 +1,46 @@
+---
+title: "Daniel Luzcando"
+image: headshot_dec_2026.jpeg
+about:
+  template: trestles
+  image-shape: rectangle
+  image-width: 20em
+  links:
+    - icon: linkedin
+      text: LinkedIn
+      href: https://www.linkedin.com/in/daniel-luzcando-413a5b37b/
+    - icon: github
+      text: GitHub
+      href: https://github.com/dluzcando20
+    - icon: inboxes
+      text: Contact me
+      href: "mailto:dl052@uark.edu"
+---
+
+I'm an Industrial Engineering student at the University of Arkansas, originally from Panama City, Panama. I'm passionate about operations research and optimization: using math and data to help people make better decisions, from where a city should build affordable housing to how a system should run. I enjoy turning messy real-world problems into clear models and results.
+
+## Education
+
+**University of Arkansas** \| Fayetteville, Arkansas
+
+Bachelor of Science in Industrial Engineering · GPA: 3.1
+
+Dean's List: Fall 2024 & Spring 2025 (3.8 GPA)
+
+Expected May 2029
+
+## Skills Summary
+
+Fluent in Spanish (native) and English
+
+Programming: Java, Python
+
+Optimization & Analytics: linear and integer programming, AMPL, Excel, TableSaw
+
+Tools: Google Colab, Git/GitHub, Microsoft Office, Google Workspace
+
+## Experience
+
+**University of Arkansas Computer Labs** \| IT Assistant
+
+August 2026 – Present

@@ -1,0 +1,28 @@
+project:
+  type: website
+  output-dir: docs
+
+website:
+  title: "Daniel Luzcando"
+  navbar:
+    left:
+      - text: Home
+        href: index.qmd
+      - text: Projects
+        href: Projects.qmd
+      - text: Resume
+        href: Resume.qmd
+    right:
+      - icon: linkedin
+        href: https://www.linkedin.com/in/daniel-luzcando-413a5b37b/
+      - icon: github
+        href: https://github.com/dluzcando20
+
+format:
+  html:
+    theme:
+      light: cosmo
+      dark: darkly
+    css: styles.css
+
+editor: visual

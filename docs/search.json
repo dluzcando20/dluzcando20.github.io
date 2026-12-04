@@ -1,0 +1,135 @@
+[
+  {
+    "objectID": "Resume.html",
+    "href": "Resume.html",
+    "title": "Resume",
+    "section": "",
+    "text": "Download my resume (PDF)"
+  },
+  {
+    "objectID": "posts/Chicago-Housing.html",
+    "href": "posts/Chicago-Housing.html",
+    "title": "Building Closer to Work: Optimizing Affordable Housing in Chicago",
+    "section": "",
+    "text": "Team project with Colton Smith · INEG 26103: Introduction to Operations Research, Fall 2026"
+  },
+  {
+    "objectID": "posts/Chicago-Housing.html#project-summary-skills-used",
+    "href": "posts/Chicago-Housing.html#project-summary-skills-used",
+    "title": "Building Closer to Work: Optimizing Affordable Housing in Chicago",
+    "section": "Project Summary & Skills Used",
+    "text": "Project Summary & Skills Used\nChicago needs more affordable housing, and the City owns a lot of vacant land that could be used to build it. Most of that land is on the South and West Sides, while most jobs are downtown and on the North Side. If new affordable homes end up far from work, residents spend hours a week on buses and trains, which costs them time, money and job opportunities. So the real question isn’t whether to build, it’s where.\nColton and I built a mixed-integer linear program (MILP) that chooses which of 200 vacant city-owned parcels to develop, and how many housing units to build on each, so that 300 new units have the shortest possible job-weighted commute while staying within a $120 million budget. We then extended it into a robust model that keeps the plan within budget even if construction costs rise at up to 10 sites. The purpose is to give city planners a clear, data-driven way to decide where new affordable housing does the most good for the people who will live there.\nThe data: parcels and land values from the City of Chicago’s City-Owned Land Inventory, unit capacity from the Chicago Zoning Ordinance, construction costs from HUD’s 2024 Total Development Cost limits, job counts for 30 job centers from Illinois IDES Where Workers Work (2024), and 6,000 transit travel times computed from CTA schedule data.\nIndustrial Engineering concept: this is a facility location and resource allocation problem: placing limited resources (housing units and budget) at candidate sites to best serve demand (access to jobs). It also applies robust decision-making: planning so the solution still holds up when costs turn out worse than expected.\nSkills used and developed:\n\nFormulating a mixed-integer linear program with binary site decisions and integer unit decisions\nTurning public data into model parameters (zoning → capacity, HUD limits → costs, job counts → demand weights)\nImplementing and solving models in AMPL with CPLEX in Google Colab\nRobust optimization with a budget of uncertainty, and LP duality to keep it linear\nCommunicating results with assertion-evidence slides"
+  },
+  {
+    "objectID": "posts/Chicago-Housing.html#project-development-process",
+    "href": "posts/Chicago-Housing.html#project-development-process",
+    "title": "Building Closer to Work: Optimizing Affordable Housing in Chicago",
+    "section": "Project Development Process",
+    "text": "Project Development Process\nWhere we started. Our original goal was simple: put new housing where commutes are shortest. Early on, we also planned for the robust model to protect against uncertain travel times, because traffic and transit delays are a real part of commuting.\nHow the design changed. After our professor reviewed our first formulation, we rethought how the objective measured commute time and moved simple checks, like parcel eligibility, out of the model and into data preprocessing. We also learned that collecting reliable worst-case travel times for 6,000 trips wasn’t realistic in our time frame. After discussing it as a team, we changed the robust model to protect against cost overruns instead. That uncertainty we could actually support with data: the spread between HUD’s cost limits for different building types.\nRoadblocks and how we solved them:\n\nTravel times: we needed a time from every parcel to every job center. We built 6,000 transit travel times from CTA schedule data, matching each parcel to its closest station, and spot-checked them against Google Maps.\nUnits piling onto one site: the first runs put most of the housing on just a few parcels, so we added a cap of 30 units per site to spread it out.\nA budget that didn’t matter: our first budget was so loose it never limited the solution, so we set a realistic $120 million budget that forces real trade-offs.\n\nDid it match our expectations? Not exactly. The final model is smaller and more focused than our first plan. But it’s one we can fully explain, solve, and defend, and the robust results turned out to be one of the most interesting parts of the project."
+  },
+  {
+    "objectID": "posts/Chicago-Housing.html#key-features-highlights",
+    "href": "posts/Chicago-Housing.html#key-features-highlights",
+    "title": "Building Closer to Work: Optimizing Affordable Housing in Chicago",
+    "section": "Key Features & Highlights",
+    "text": "Key Features & Highlights\n\nThe base model\n\n\n\nOur MILP minimizes demand-weighted travel time within budget and capacity limits.\n\n\nWhat it does: chooses which parcels to develop and how many units to build on each. The objective adds up each unit’s transit time to every job center, weighted by that center’s share of jobs, so parcels near the biggest job centers score better.\nWhy it matters: this is the core of the project. It turns a city planning question (“where should we build?”) into something a solver can answer exactly.\n\n\nBuilding the data\n\n\n\nPublic city, transit and HUD data supply every model parameter.\n\n\nWhat it does: turns five public data sources into every parameter in the model, including 6,000 transit travel times from CTA schedule data.\nWhy it matters: the model’s answer is only as good as its inputs. Using citable public data makes the results credible. Parcels where housing isn’t allowed get a capacity of zero, leaving 926 buildable units.\n\n\nThe robust constraint (code)\ns.t. robust_budget:\n  sum{i in 1..m}(f[i]*y[i] + c[i]*x[i])\n  + Gamma*pi + sum{i in 1..m} rho[i] &lt;= b;\ns.t. overrun{i in 1..m}:\n  pi + rho[i] &gt;= c_hat[i]*x[i];\nWhat it does: Gamma*pi + sum(rho) is the largest cost overrun that could happen at any 10 sites at once, written in linear form using LP duality.\nWhy it matters: this was the most challenging part of the project. It lets the model plan for the worst case while still being a single MILP that CPLEX can solve:\nCPLEX 22.2.0: optimal solution within tolerance; objective 9018.098872\n3635 branching nodes\n\n\nThe optimal plan\n\n\n\nThe optimal plan places 300 units on 63 sites with a 29-minute average commute.\n\n\nWhat it does: shows the base model’s solution: 300 units on 63 sites, a 29.06-minute average weighted commute, and $117.9M total cost.\nWhy it matters: it shows the model’s logic in action. The solver filled the best-connected sites first, and the 30-unit cap spread the rest across 61 smaller parcels.\n\n\nThe price of robustness\n\n\n\nProtecting the budget costs about one extra minute of commute per unit.\n\n\nWhat it does: compares the base and robust plans. If 10 sites overrun, the base plan would run $5M over budget, while the robust plan stays within $120M.\nWhy it matters: this is our main finding. Protecting the budget only costs about one extra minute of commute per unit (+3.4%), which is cheap insurance for the City."
+  },
+  {
+    "objectID": "posts/Chicago-Housing.html#reflection",
+    "href": "posts/Chicago-Housing.html#reflection",
+    "title": "Building Closer to Work: Optimizing Affordable Housing in Chicago",
+    "section": "Reflection",
+    "text": "Reflection\nThe biggest thing I learned is how much of operations research happens before the solver runs. I expected the hard part to be writing the AMPL code. Instead, most of my time went into framing the decision, finding and cleaning data from several different public sources, and making sure every symbol in our formulation meant something real.\nI’m proudest of the work I did understanding and documenting the model. When our professor’s feedback came back, I worked through his notes line by line until I could explain the robust model and its dual, including what each dual variable is actually doing. That part felt impossible at first, and now I can explain it to someone else.\nThe hardest moment was when our robust model changed from travel-time uncertainty to cost uncertainty. I had spent a lot of time on the travel-time version, and at first I didn’t agree with switching. Talking it through with Colton, I realized we needed an uncertainty we could actually support with data in the time we had. Our professor’s advice, to focus on explaining our thought process clearly and stating our limitations honestly instead of perfecting everything, helped me let go of building the “perfect” model. Our failed first runs taught me something too: units piling onto a few sites and a budget that never mattered showed me that a model can be mathematically correct and still give an unrealistic answer.\nI grew a lot in how I approach problems as part of a team: scoping a project to what’s achievable, communicating disagreements calmly, and turning a messy real-world question into a clean mathematical model. I now feel much more confident formulating MILPs, reading solver output, and explaining duality and robust optimization, topics I didn’t understand at all at the start of the semester."
+  },
+  {
+    "objectID": "posts/Chicago-Housing.html#limitations",
+    "href": "posts/Chicago-Housing.html#limitations",
+    "title": "Building Closer to Work: Optimizing Affordable Housing in Chicago",
+    "section": "Limitations",
+    "text": "Limitations\n\nTravel-time uncertainty isn’t modeled. Our robust model protects the budget, not commute times.\nCommutes are averaged, not assigned. Each parcel’s travel time is weighted across all job centers rather than assigning each resident to one job.\nSimplified data. Costs come from HUD limits by building type, we used a 200-parcel sample, and each trip uses one scheduled transit time (8:30 AM).\n\nAI use: we used Claude (Anthropic) to help compute travel times from CTA schedule data, introduce the robust model and its duality-based form, debug AMPL issues, and draft materials. We verified travel times against Google Maps and solved every model version ourselves in AMPL."
+  },
+  {
+    "objectID": "Chicago-Housing.html",
+    "href": "Chicago-Housing.html",
+    "title": "Chicago Housing Development Optimization",
+    "section": "",
+    "text": "Chicago needs more affordable housing, and the City owns a lot of vacant land that could be used to build it. Most of that land is on the South and West Sides, while most jobs are downtown and on the North Side. If new affordable homes are built far from work, residents end up spending hours a week on buses and trains, which costs them time, money and job opportunities.\nSo the real question isn’t whether to build, it’s where. For this project in INEG 26103 (Introduction to Operations Research), my teammate Colton Smith and I built an optimization model that helps answer it: which of 200 vacant city-owned parcels should be developed, and how many housing units should go on each, so that new residents have the shortest possible commute while the plan stays within budget."
+  },
+  {
+    "objectID": "Chicago-Housing.html#the-problem",
+    "href": "Chicago-Housing.html#the-problem",
+    "title": "Chicago Housing Development Optimization",
+    "section": "",
+    "text": "Chicago needs more affordable housing, and the City owns a lot of vacant land that could be used to build it. Most of that land is on the South and West Sides, while most jobs are downtown and on the North Side. If new affordable homes are built far from work, residents end up spending hours a week on buses and trains, which costs them time, money and job opportunities.\nSo the real question isn’t whether to build, it’s where. For this project in INEG 26103 (Introduction to Operations Research), my teammate Colton Smith and I built an optimization model that helps answer it: which of 200 vacant city-owned parcels should be developed, and how many housing units should go on each, so that new residents have the shortest possible commute while the plan stays within budget."
+  },
+  {
+    "objectID": "Chicago-Housing.html#the-model",
+    "href": "Chicago-Housing.html#the-model",
+    "title": "Chicago Housing Development Optimization",
+    "section": "The model",
+    "text": "The model\nWe formulated the problem as a mixed-integer linear program (MILP). For each parcel i, the model decides:\n\n\\(x_i\\): how many housing units to build (a whole number)\n\\(y_i\\): whether to develop the parcel at all (yes/no)\n\nThe objective minimizes demand-weighted travel time. For every unit built, it adds up the transit time from that parcel to each of 30 job centers, weighted by each center’s share of the city’s jobs:\n\\[\\min \\; \\sum_{i} \\sum_{j} w_j \\, t_{ij} \\, x_i\\]\nSo parcels close to the biggest job centers score better. The main constraints are:\n\nBudget: land cost plus construction cost must stay under $120 million\nCapacity: units can only go on developed parcels, up to what zoning allows\nSpread: no more than 30 units on any single parcel, so housing isn’t piled into one spot\nTarget: exactly 300 units must be built"
+  },
+  {
+    "objectID": "Chicago-Housing.html#the-data",
+    "href": "Chicago-Housing.html#the-data",
+    "title": "Chicago Housing Development Optimization",
+    "section": "The data",
+    "text": "The data\nEvery parameter comes from public sources:\n\n\n\n\n\n\n\nInput\nSource\n\n\n\n\nParcels, land values\nCity of Chicago, City-Owned Land Inventory\n\n\nMax units per parcel\nChicago Zoning Ordinance (lot area ÷ minimum lot area per unit)\n\n\nCost per unit ($360K–$411K)\nHUD 2024 Total Development Cost limits, by building type\n\n\nJob shares for 30 job centers\nIllinois IDES, Where Workers Work (2024)\n\n\n6,000 transit travel times\nCTA schedule data, 8:30 AM\n\n\n\nParcels where housing isn’t allowed get a capacity of zero, leaving 926 buildable units across the 200 candidates. One thing that stood out: construction cost is far larger than land cost (a typical lot costs around $12,000, while each unit costs at least $360,000 to build), so the budget mostly limits how many units we can build, not which lots we can afford."
+  },
+  {
+    "objectID": "Chicago-Housing.html#making-it-robust",
+    "href": "Chicago-Housing.html#making-it-robust",
+    "title": "Chicago Housing Development Optimization",
+    "section": "Making it robust",
+    "text": "Making it robust\nReal projects rarely cost exactly what’s planned. A lot planned for apartments might end up needing row houses or single-family homes, for example because of neighborhood pushback, and that raises the cost per unit.\nTo account for this, we extended the model with robust optimization using a Bertsimas–Sim “budget of uncertainty.” Each parcel’s cost per unit can rise up to the cost of a detached house, the most expensive building type, and up to Γ = 10 parcels can hit that worst case at the same time. Using LP duality, the worst-case overrun is written with linear constraints, so the robust version is still a single MILP that the solver can handle directly."
+  },
+  {
+    "objectID": "Chicago-Housing.html#results",
+    "href": "Chicago-Housing.html#results",
+    "title": "Chicago Housing Development Optimization",
+    "section": "Results",
+    "text": "Results\nBoth models were coded in AMPL and solved with CPLEX in Google Colab.\n\n\n\n\nBase model\nRobust model (Γ = 10)\n\n\n\n\nAverage weighted commute per unit\n29.06 min\n30.06 min\n\n\nParcels developed\n63\n58\n\n\nPlanned cost\n$117.9M\n$115.0M\n\n\nCost if 10 parcels overrun\n$125.0M\n$120.0M\n\n\n\nThe base plan places all 300 units with a 29-minute average commute, but if 10 of its parcels had to switch to a more expensive building type, it would run about $5 million over budget. The robust plan stays within the $120 million budget even in that worst case, and the price is only about one extra minute of commute per unit (+3.4%). It gets there by shifting away from expensive detached houses toward walk-ups and row houses spread over"
+  },
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "About",
+    "section": "",
+    "text": "About this blog"
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Daniel Luzcando",
+    "section": "",
+    "text": "I’m an Industrial Engineering student at the University of Arkansas, originally from Panama City, Panama. I’m passionate about operations research and optimization: using math and data to help people make better decisions, from where a city should build affordable housing to how a system should run. I enjoy turning messy real-world problems into clear models and results."
+  },
+  {
+    "objectID": "index.html#education",
+    "href": "index.html#education",
+    "title": "Daniel Luzcando",
+    "section": "Education",
+    "text": "Education\nUniversity of Arkansas | Fayetteville, Arkansas\nBachelor of Science in Industrial Engineering · GPA: 3.1\nDean’s List: Fall 2024 & Spring 2025 (3.8 GPA)\nExpected May 2029"
+  },
+  {
+    "objectID": "index.html#skills-summary",
+    "href": "index.html#skills-summary",
+    "title": "Daniel Luzcando",
+    "section": "Skills Summary",
+    "text": "Skills Summary\nFluent in Spanish (native) and English\nProgramming: Java, Python\nOptimization & Analytics: linear and integer programming, AMPL, Excel, TableSaw\nTools: Google Colab, Git/GitHub, Microsoft Office, Google Workspace"
+  },
+  {
+    "objectID": "index.html#experience",
+    "href": "index.html#experience",
+    "title": "Daniel Luzcando",
+    "section": "Experience",
+    "text": "Experience\nUniversity of Arkansas Computer Labs | IT Assistant\nAugust 2026 – Present"
+  },
+  {
+    "objectID": "Projects.html",
+    "href": "Projects.html",
+    "title": "Projects",
+    "section": "",
+    "text": "Building Closer to Work: Optimizing Affordable Housing in Chicago\n\n\nA mixed-integer optimization model that chooses which city-owned lots Chicago should build affordable housing on, so residents can reach jobs quickly while the plan stays…\n\n\n\nDaniel Luzcando, Colton Smith\n\n\nDec 3, 2026\n\n\n\n\n\n\nNo matching items"
+  }
+]

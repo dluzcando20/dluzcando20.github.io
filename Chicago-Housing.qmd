@@ -1,0 +1,64 @@
+---
+title: "Chicago Housing Development Optimization"
+author: "Daniel Luzcando, Colton Smith"
+date: "2026-12-03"
+description: "A mixed-integer optimization model that chooses which city-owned lots Chicago should build affordable housing on, so residents can reach jobs quickly while the plan stays within budget, even if construction costs rise."
+image: "cover.jpg"
+---
+
+## The problem
+
+Chicago needs more affordable housing, and the City owns a lot of vacant land that could be used to build it. Most of that land is on the South and West Sides, while most jobs are downtown and on the North Side. If new affordable homes are built far from work, residents end up spending hours a week on buses and trains, which costs them time, money and job opportunities.
+
+So the real question isn't *whether* to build, it's *where*. For this project in INEG 26103 (Introduction to Operations Research), my teammate Colton Smith and I built an optimization model that helps answer it: which of 200 vacant city-owned parcels should be developed, and how many housing units should go on each, so that new residents have the shortest possible commute while the plan stays within budget.
+
+## The model
+
+We formulated the problem as a **mixed-integer linear program (MILP)**. For each parcel *i*, the model decides:
+
+- $x_i$: how many housing units to build (a whole number)
+- $y_i$: whether to develop the parcel at all (yes/no)
+
+The objective minimizes **demand-weighted travel time**. For every unit built, it adds up the transit time from that parcel to each of 30 job centers, weighted by each center's share of the city's jobs:
+
+$$\min \; \sum_{i} \sum_{j} w_j \, t_{ij} \, x_i$$
+
+So parcels close to the biggest job centers score better. The main constraints are:
+
+- **Budget:** land cost plus construction cost must stay under \$120 million
+- **Capacity:** units can only go on developed parcels, up to what zoning allows
+- **Spread:** no more than 30 units on any single parcel, so housing isn't piled into one spot
+- **Target:** exactly 300 units must be built
+
+## The data
+
+Every parameter comes from public sources:
+
+| Input | Source |
+|---|---|
+| Parcels, land values | City of Chicago, City-Owned Land Inventory |
+| Max units per parcel | Chicago Zoning Ordinance (lot area ÷ minimum lot area per unit) |
+| Cost per unit (\$360K–\$411K) | HUD 2024 Total Development Cost limits, by building type |
+| Job shares for 30 job centers | Illinois IDES, *Where Workers Work* (2024) |
+| 6,000 transit travel times | CTA schedule data, 8:30 AM |
+
+Parcels where housing isn't allowed get a capacity of zero, leaving 926 buildable units across the 200 candidates. One thing that stood out: construction cost is far larger than land cost (a typical lot costs around \$12,000, while each unit costs at least \$360,000 to build), so the budget mostly limits *how many* units we can build, not *which* lots we can afford.
+
+## Making it robust
+
+Real projects rarely cost exactly what's planned. A lot planned for apartments might end up needing row houses or single-family homes, for example because of neighborhood pushback, and that raises the cost per unit.
+
+To account for this, we extended the model with **robust optimization** using a Bertsimas–Sim "budget of uncertainty." Each parcel's cost per unit can rise up to the cost of a detached house, the most expensive building type, and up to **Γ = 10** parcels can hit that worst case at the same time. Using LP duality, the worst-case overrun is written with linear constraints, so the robust version is still a single MILP that the solver can handle directly.
+
+## Results
+
+Both models were coded in AMPL and solved with CPLEX in Google Colab.
+
+|  | Base model | Robust model (Γ = 10) |
+|---|---|---|
+| Average weighted commute per unit | 29.06 min | 30.06 min |
+| Parcels developed | 63 | 58 |
+| Planned cost | \$117.9M | \$115.0M |
+| Cost if 10 parcels overrun | \$125.0M | \$120.0M |
+
+The base plan places all 300 units with a 29-minute average commute, but if 10 of its parcels had to switch to a more expensive building type, it would run about \$5 million over budget. The robust plan stays within the \$120 million budget even in that worst case, and the price is only **about one extra minute of commute per unit (+3.4%)**. It gets there by shifting away from expensive detached houses toward walk-ups and row houses spread over
