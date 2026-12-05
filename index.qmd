@@ -17,17 +17,17 @@ about:
       href: "mailto:dl052@uark.edu"
 ---
 
-I'm an Industrial Engineering student at the University of Arkansas, originally from Panama City, Panama. I'm passionate about operations research and optimization: using math and data to help people make better decisions, from where a city should build affordable housing to how a system should run. I enjoy turning messy real-world problems into clear models and results.
+I'm an Industrial Engineering and Operations Analytics student at the University of Arkansas, originally from Panama City, Panama. I enjoy finding better ways to make things work, whether that means improving a process, analyzing data, or designing a more efficient system. This portfolio showcases the projects I've worked on throughout my studies.
 
 ## Education
 
 **University of Arkansas** \| Fayetteville, Arkansas
 
-Bachelor of Science in Industrial Engineering · GPA: 3.1
+Bachelor of Science in Industrial Engineering and Operations Analytics · GPA: 3.1
 
 Dean's List: Fall 2024 & Spring 2025 (3.8 GPA)
 
-Expected May 2029
+Expected May 2028
 
 ## Skills Summary
 

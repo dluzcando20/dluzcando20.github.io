@@ -9,7 +9,7 @@ image: Chicago cover image OR.jpg
 categories: [Operations Research, Optimization, AMPL]
 ---
 
-*Team project with Colton Smith · INEG 26103: Introduction to Operations Research, Fall 2026*
+*Team project with [Colton Smith](https://coltonsmith23.github.io/) · Operations Research, Fall 2026*
 
 ![Optimal Housing Development: Chicago, IL](Slide1.JPG)
 
