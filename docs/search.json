@@ -7,46 +7,88 @@
     "text": "Download my resume (PDF)"
   },
   {
-    "objectID": "posts/Chicago-Housing.html",
-    "href": "posts/Chicago-Housing.html",
-    "title": "Building Closer to Work: Optimizing Affordable Housing in Chicago",
+    "objectID": "posts/Computing Methods for IE II Final Project/index2.html",
+    "href": "posts/Computing Methods for IE II Final Project/index2.html",
+    "title": "Champions League Draft: Build Your Dream Team and Simulate the 2025-26 Season",
     "section": "",
-    "text": "Team project with Colton Smith · Operations Research, Fall 2026"
+    "text": "Team project with Colton Smith and Michael Schultz ·INEG 22203: Computing Methods for Industrial Engineers II, Fall 2026"
   },
   {
-    "objectID": "posts/Chicago-Housing.html#project-summary-skills-used",
-    "href": "posts/Chicago-Housing.html#project-summary-skills-used",
-    "title": "Building Closer to Work: Optimizing Affordable Housing in Chicago",
-    "section": "Project Summary & Skills Used",
-    "text": "Project Summary & Skills Used\nChicago needs more affordable housing, and the City owns a lot of vacant land that could be used to build it. Most of that land is on the South and West Sides, while most jobs are downtown and on the North Side. If new affordable homes end up far from work, residents spend hours a week on buses and trains, which costs them time, money and job opportunities. So the real question isn’t whether to build, it’s where.\nColton and I built a mixed-integer linear program (MILP) that chooses which of 200 vacant city-owned parcels to develop, and how many housing units to build on each, so that 300 new units have the shortest possible job-weighted commute while staying within a $120 million budget. We then extended it into a robust model that keeps the plan within budget even if construction costs rise at up to 10 sites. The purpose is to give city planners a clear, data-driven way to decide where new affordable housing does the most good for the people who will live there.\nThe data: parcels and land values from the City of Chicago’s City-Owned Land Inventory, unit capacity from the Chicago Zoning Ordinance, construction costs from HUD’s 2024 Total Development Cost limits, job counts for 30 job centers from Illinois IDES Where Workers Work (2024), and 6,000 transit travel times computed from CTA schedule data.\nIndustrial Engineering concept: this is a facility location and resource allocation problem: placing limited resources (housing units and budget) at candidate sites to best serve demand (access to jobs). It also applies robust decision-making: planning so the solution still holds up when costs turn out worse than expected.\nSkills used and developed:\n\nFormulating a mixed-integer linear program with binary site decisions and integer unit decisions\nTurning public data into model parameters (zoning → capacity, HUD limits → costs, job counts → demand weights)\nImplementing and solving models in AMPL with CPLEX in Google Colab\nRobust optimization with a budget of uncertainty, and LP duality to keep it linear\nCommunicating results with assertion-evidence slides"
+    "objectID": "posts/Computing Methods for IE II Final Project/index2.html#project-summary",
+    "href": "posts/Computing Methods for IE II Final Project/index2.html#project-summary",
+    "title": "Champions League Draft: Build Your Dream Team and Simulate the 2025-26 Season",
+    "section": "Project Summary",
+    "text": "Project Summary\nFor our final project, Colton, Michael and I built a web application where you draft your own soccer team and see how it would have done in the real 2025-26 UEFA Champions League. You build an 11-player squad from the top 100 players of the 21st century, research each player’s career before deciding, and then run your team through 10,000 simulated tournaments.\nThe app is written in Java and runs on a SQLite database that stores player stats, match history, market values and Champions League results. It combines object-oriented programming, database queries, data analysis and web development in one project."
   },
   {
-    "objectID": "posts/Chicago-Housing.html#project-development-process",
-    "href": "posts/Chicago-Housing.html#project-development-process",
-    "title": "Building Closer to Work: Optimizing Affordable Housing in Chicago",
-    "section": "Project Development Process",
-    "text": "Project Development Process\nWhere we started. Our original goal was simple: put new housing where commutes are shortest. Early on, we also planned for the robust model to protect against uncertain travel times, because traffic and transit delays are a real part of commuting.\nHow the design changed. After our professor reviewed our first formulation, we rethought how the objective measured commute time and moved simple checks, like parcel eligibility, out of the model and into data preprocessing. We also learned that collecting reliable worst-case travel times for 6,000 trips wasn’t realistic in our time frame. After discussing it as a team, we changed the robust model to protect against cost overruns instead. That uncertainty we could actually support with data: the spread between HUD’s cost limits for different building types.\nRoadblocks and how we solved them:\n\nTravel times: we needed a time from every parcel to every job center. We built 6,000 transit travel times from CTA schedule data, matching each parcel to its closest station, and spot-checked them against Google Maps.\nUnits piling onto one site: the first runs put most of the housing on just a few parcels, so we added a cap of 30 units per site to spread it out.\nA budget that didn’t matter: our first budget was so loose it never limited the solution, so we set a realistic $120 million budget that forces real trade-offs.\n\nDid it match our expectations? Not exactly. The final model is smaller and more focused than our first plan. But it’s one we can fully explain, solve, and defend, and the robust results turned out to be one of the most interesting parts of the project."
+    "objectID": "posts/Computing Methods for IE II Final Project/index2.html#how-it-works",
+    "href": "posts/Computing Methods for IE II Final Project/index2.html#how-it-works",
+    "title": "Champions League Draft: Build Your Dream Team and Simulate the 2025-26 Season",
+    "section": "How It Works",
+    "text": "How It Works\n\n1. Start a draft\n\n\n\nThe home page. Clicking “Start New Draft” takes you to the Draft page.\n\n\n\n\n2. Build your squad\n\n\n\nThe Draft page. “Generate Player” queries the database for a random player from the top 100. You can research the player, add him to your squad, or skip him, with only three skips per draft.\n\n\nYour squad has to follow a real formation: 1 goalkeeper, 4 defenders, 3 midfielders and 3 attackers. If a generated player’s position is already full, the app re-rolls, so you only see players you still have room for.\n\n\n3. Research a player before deciding\n\n\n\nThe scouting report for Cristiano Ronaldo: his rank, position, peak market value and full match history. Every column can be filtered.\n\n\n\n\n\nThe Performance Analysis section charts any statistic over time. Here: Ronaldo’s goals by year.\n\n\nThe Research page queries the player’s full match history from our database. You can filter every column (date, teams, minutes, goals, assists, cards) and draw charts comparing any two stats, so you can make an informed decision instead of drafting on name alone.\n\n\n4. Complete your squad and simulate\n\n\n\nMy completed squad, including Erling Haaland, N’Golo Kanté, Mesut Özil and Thiago Silva. With all 11 players drafted, “Simulate Season” unlocks.\n\n\n\n\n\nMy squad’s results: it won the Champions League in 61.0% of the 10,000 simulated seasons, a new record on the site."
   },
   {
-    "objectID": "posts/Chicago-Housing.html#key-features-highlights",
-    "href": "posts/Chicago-Housing.html#key-features-highlights",
-    "title": "Building Closer to Work: Optimizing Affordable Housing in Chicago",
-    "section": "Key Features & Highlights",
-    "text": "Key Features & Highlights\n\nThe base model\n\n\n\nOur MILP minimizes demand-weighted travel time within budget and capacity limits.\n\n\nWhat it does: chooses which parcels to develop and how many units to build on each. The objective adds up each unit’s transit time to every job center, weighted by that center’s share of jobs, so parcels near the biggest job centers score better.\nWhy it matters: this is the core of the project. It turns a city planning question (“where should we build?”) into something a solver can answer exactly.\n\n\nBuilding the data\n\n\n\nPublic city, transit and HUD data supply every model parameter.\n\n\nWhat it does: turns five public data sources into every parameter in the model, including 6,000 transit travel times from CTA schedule data.\nWhy it matters: the model’s answer is only as good as its inputs. Using citable public data makes the results credible. Parcels where housing isn’t allowed get a capacity of zero, leaving 926 buildable units.\n\n\nThe robust constraint (code)\ns.t. robust_budget:\n  sum{i in 1..m}(f[i]*y[i] + c[i]*x[i])\n  + Gamma*pi + sum{i in 1..m} rho[i] &lt;= b;\ns.t. overrun{i in 1..m}:\n  pi + rho[i] &gt;= c_hat[i]*x[i];\nWhat it does: Gamma*pi + sum(rho) is the largest cost overrun that could happen at any 10 sites at once, written in linear form using LP duality.\nWhy it matters: this was the most challenging part of the project. It lets the model plan for the worst case while still being a single MILP that CPLEX can solve:\nCPLEX 22.2.0: optimal solution within tolerance; objective 9018.098872\n3635 branching nodes\n\n\nThe optimal plan\n\n\n\nThe optimal plan places 300 units on 63 sites with a 29-minute average commute.\n\n\nWhat it does: shows the base model’s solution: 300 units on 63 sites, a 29.06-minute average weighted commute, and $117.9M total cost.\nWhy it matters: it shows the model’s logic in action. The solver filled the best-connected sites first, and the 30-unit cap spread the rest across 61 smaller parcels.\n\n\nThe price of robustness\n\n\n\nProtecting the budget costs about one extra minute of commute per unit.\n\n\nWhat it does: compares the base and robust plans. If 10 sites overrun, the base plan would run $5M over budget, while the robust plan stays within $120M.\nWhy it matters: this is our main finding. Protecting the budget only costs about one extra minute of commute per unit (+3.4%), which is cheap insurance for the City."
+    "objectID": "posts/Computing Methods for IE II Final Project/index2.html#how-the-simulation-works",
+    "href": "posts/Computing Methods for IE II Final Project/index2.html#how-the-simulation-works",
+    "title": "Champions League Draft: Build Your Dream Team and Simulate the 2025-26 Season",
+    "section": "How the Simulation Works",
+    "text": "How the Simulation Works\nWhen you run the simulation, your squad takes the place of FK Kairat in the real 2025-26 Champions League. It plays Kairat’s 8 league-phase games, then continues into the play-offs and knockout rounds, following UEFA’s real tournament format.\n\nTeam strength: every club gets an attack rating and a defense rating based on its real results this season. Your team’s ratings come from the best-ever FIFA ratings of the 11 players you drafted:\n\nAttack = 60% forwards + 40% midfielders\nDefense = 60% defenders + 40% goalkeeper\n\nMatches: each team’s goals are drawn at random, weighted by those ratings, so stronger teams usually win but upsets still happen.\n10,000 runs: a single season involves a lot of luck, so the app simulates the whole tournament 10,000 times and averages the results. The final stats reflect how good your team really is, not one lucky run."
   },
   {
-    "objectID": "posts/Chicago-Housing.html#reflection",
-    "href": "posts/Chicago-Housing.html#reflection",
-    "title": "Building Closer to Work: Optimizing Affordable Housing in Chicago",
+    "objectID": "posts/Computing Methods for IE II Final Project/index2.html#reading-my-results",
+    "href": "posts/Computing Methods for IE II Final Project/index2.html#reading-my-results",
+    "title": "Champions League Draft: Build Your Dream Team and Simulate the 2025-26 Season",
+    "section": "Reading My Results",
+    "text": "Reading My Results\nMy squad averaged 20.3 league points and finished 2.2nd out of 36 on average. It reached the top 8 in 97.8% of seasons, which means skipping the play-offs, and it won the title in 61.0% of them. The “Road to the Final” bars show how often the team reached each round: 100% made the Round of 16, but only 61% won the final, because every knockout round adds another chance of an upset."
+  },
+  {
+    "objectID": "posts/Computing Methods for IE II Final Project/index2.html#keeping-the-data-up-to-date",
+    "href": "posts/Computing Methods for IE II Final Project/index2.html#keeping-the-data-up-to-date",
+    "title": "Champions League Draft: Build Your Dream Team and Simulate the 2025-26 Season",
+    "section": "Keeping the Data Up to Date",
+    "text": "Keeping the Data Up to Date\nAll of the data lives in our SQLite database, built from public Transfermarkt datasets (appearances, market values, transfers, games and clubs) and Champions League fixtures and results. A separate updater program refreshes the database automatically once a month. It only keeps rows connected to our top 100 players, so the database stays small and fast. It also uses “upserts”, so running it twice never creates duplicate data. After each update, players are re-ranked by a score of 75% peak FIFA rating and 25% peak market value."
+  },
+  {
+    "objectID": "posts/Computing Methods for IE II Final Project/index2.html#reflection",
+    "href": "posts/Computing Methods for IE II Final Project/index2.html#reflection",
+    "title": "Champions League Draft: Build Your Dream Team and Simulate the 2025-26 Season",
     "section": "Reflection",
-    "text": "Reflection\nThe biggest thing I learned is how much of operations research happens before the solver runs. I expected the hard part to be writing the AMPL code. Instead, most of my time went into framing the decision, finding and cleaning data from several different public sources, and making sure every symbol in our formulation meant something real.\nI’m proudest of the work I did understanding and documenting the model. When our professor’s feedback came back, I worked through his notes line by line until I could explain the robust model and its dual, including what each dual variable is actually doing. That part felt impossible at first, and now I can explain it to someone else.\nThe hardest moment was when our robust model changed from travel-time uncertainty to cost uncertainty. I had spent a lot of time on the travel-time version, and at first I didn’t agree with switching. Talking it through with Colton, I realized we needed an uncertainty we could actually support with data in the time we had. Our professor’s advice, to focus on explaining our thought process clearly and stating our limitations honestly instead of perfecting everything, helped me let go of building the “perfect” model. Our failed first runs taught me something too: units piling onto a few sites and a budget that never mattered showed me that a model can be mathematically correct and still give an unrealistic answer.\nI grew a lot in how I approach problems as part of a team: scoping a project to what’s achievable, communicating disagreements calmly, and turning a messy real-world question into a clean mathematical model. I now feel much more confident formulating MILPs, reading solver output, and explaining duality and robust optimization, topics I didn’t understand at all at the start of the semester."
+    "text": "Reflection\nThis was the biggest programming project I’ve worked on so far. Building a full application with two teammates showed me how the pieces of a real program fit together: a database, the Java classes that query it, and the pages the user actually sees. Each part depends on the others, so a small change in one place could break something somewhere else.\nI learned a lot about working with data in code: writing SQL queries, connecting a database to Java, and turning raw match records into tables and charts that help someone make a decision. I also learned how much planning a team project needs. With multiple project folders, a large database file and many classes, keeping our code and our GitHub repository organized took real coordination.\nMost of all, I now feel much more confident reading and building on a large database, and breaking a big idea (“draft a team and simulate a season”) into smaller problems that can actually be programmed."
   },
   {
-    "objectID": "posts/Chicago-Housing.html#limitations",
-    "href": "posts/Chicago-Housing.html#limitations",
-    "title": "Building Closer to Work: Optimizing Affordable Housing in Chicago",
-    "section": "Limitations",
-    "text": "Limitations\n\nTravel-time uncertainty isn’t modeled. Our robust model protects the budget, not commute times.\nCommutes are averaged, not assigned. Each parcel’s travel time is weighted across all job centers rather than assigning each resident to one job.\nSimplified data. Costs come from HUD limits by building type, we used a 200-parcel sample, and each trip uses one scheduled transit time (8:30 AM).\n\nAI use: we used Claude (Anthropic) to help compute travel times from CTA schedule data, introduce the robust model and its duality-based form, debug AMPL issues, and draft materials. We verified travel times against Google Maps and solved every model version ourselves in AMPL."
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Daniel Luzcando",
+    "section": "",
+    "text": "I’m an Industrial Engineering and Operations Analytics student at the University of Arkansas, originally from Panama City, Panama. I enjoy finding better ways to make things work, whether that means improving a process, analyzing data, or designing a more efficient system. This portfolio showcases the projects I’ve worked on throughout my studies."
+  },
+  {
+    "objectID": "index.html#education",
+    "href": "index.html#education",
+    "title": "Daniel Luzcando",
+    "section": "Education",
+    "text": "Education\nUniversity of Arkansas | Fayetteville, Arkansas\nBachelor of Science in Industrial Engineering and Operations Analytics · GPA: 3.1\nDean’s List: Fall 2024 & Spring 2025 (3.8 GPA)\nExpected May 2028"
+  },
+  {
+    "objectID": "index.html#skills-summary",
+    "href": "index.html#skills-summary",
+    "title": "Daniel Luzcando",
+    "section": "Skills Summary",
+    "text": "Skills Summary\nFluent in Spanish (native) and English\nProgramming: Java, Python\nOptimization & Analytics: linear and integer programming, AMPL, Excel, TableSaw\nTools: Google Colab, Git/GitHub, Microsoft Office, Google Workspace"
+  },
+  {
+    "objectID": "index.html#experience",
+    "href": "index.html#experience",
+    "title": "Daniel Luzcando",
+    "section": "Experience",
+    "text": "Experience\nUniversity of Arkansas Computer Labs | IT Assistant\nAugust 2026 – Present"
+  },
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "About",
+    "section": "",
+    "text": "About this blog"
   },
   {
     "objectID": "Chicago-Housing.html",
@@ -91,45 +133,52 @@
     "text": "Results\nBoth models were coded in AMPL and solved with CPLEX in Google Colab.\n\n\n\n\nBase model\nRobust model (Γ = 10)\n\n\n\n\nAverage weighted commute per unit\n29.06 min\n30.06 min\n\n\nParcels developed\n63\n58\n\n\nPlanned cost\n$117.9M\n$115.0M\n\n\nCost if 10 parcels overrun\n$125.0M\n$120.0M\n\n\n\nThe base plan places all 300 units with a 29-minute average commute, but if 10 of its parcels had to switch to a more expensive building type, it would run about $5 million over budget. The robust plan stays within the $120 million budget even in that worst case, and the price is only about one extra minute of commute per unit (+3.4%). It gets there by shifting away from expensive detached houses toward walk-ups and row houses spread over"
   },
   {
-    "objectID": "about.html",
-    "href": "about.html",
-    "title": "About",
+    "objectID": "posts/Chicago-Housing.html",
+    "href": "posts/Chicago-Housing.html",
+    "title": "Building Closer to Work: Optimizing Affordable Housing in Chicago",
     "section": "",
-    "text": "About this blog"
+    "text": "Team project with Colton Smith · Operations Research, Fall 2026"
   },
   {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "Daniel Luzcando",
-    "section": "",
-    "text": "I’m an Industrial Engineering and Operations Analytics student at the University of Arkansas, originally from Panama City, Panama. I enjoy finding better ways to make things work, whether that means improving a process, analyzing data, or designing a more efficient system. This portfolio showcases the projects I’ve worked on throughout my studies."
+    "objectID": "posts/Chicago-Housing.html#project-summary-skills-used",
+    "href": "posts/Chicago-Housing.html#project-summary-skills-used",
+    "title": "Building Closer to Work: Optimizing Affordable Housing in Chicago",
+    "section": "Project Summary & Skills Used",
+    "text": "Project Summary & Skills Used\nChicago needs more affordable housing, and the City owns a lot of vacant land that could be used to build it. Most of that land is on the South and West Sides, while most jobs are downtown and on the North Side. If new affordable homes end up far from work, residents spend hours a week on buses and trains, which costs them time, money and job opportunities. So the real question isn’t whether to build, it’s where.\nColton and I built a mixed-integer linear program (MILP) that chooses which of 200 vacant city-owned parcels to develop, and how many housing units to build on each, so that 300 new units have the shortest possible job-weighted commute while staying within a $120 million budget. We then extended it into a robust model that keeps the plan within budget even if construction costs rise at up to 10 sites. The purpose is to give city planners a clear, data-driven way to decide where new affordable housing does the most good for the people who will live there.\nThe data: parcels and land values from the City of Chicago’s City-Owned Land Inventory, unit capacity from the Chicago Zoning Ordinance, construction costs from HUD’s 2024 Total Development Cost limits, job counts for 30 job centers from Illinois IDES Where Workers Work (2024), and 6,000 transit travel times computed from CTA schedule data.\nIndustrial Engineering concept: this is a facility location and resource allocation problem: placing limited resources (housing units and budget) at candidate sites to best serve demand (access to jobs). It also applies robust decision-making: planning so the solution still holds up when costs turn out worse than expected.\nSkills used and developed:\n\nFormulating a mixed-integer linear program with binary site decisions and integer unit decisions\nTurning public data into model parameters (zoning → capacity, HUD limits → costs, job counts → demand weights)\nImplementing and solving models in AMPL with CPLEX in Google Colab\nRobust optimization with a budget of uncertainty, and LP duality to keep it linear\nCommunicating results with assertion-evidence slides"
   },
   {
-    "objectID": "index.html#education",
-    "href": "index.html#education",
-    "title": "Daniel Luzcando",
-    "section": "Education",
-    "text": "Education\nUniversity of Arkansas | Fayetteville, Arkansas\nBachelor of Science in Industrial Engineering and Operations Analytics · GPA: 3.1\nDean’s List: Fall 2024 & Spring 2025 (3.8 GPA)\nExpected May 2028"
+    "objectID": "posts/Chicago-Housing.html#project-development-process",
+    "href": "posts/Chicago-Housing.html#project-development-process",
+    "title": "Building Closer to Work: Optimizing Affordable Housing in Chicago",
+    "section": "Project Development Process",
+    "text": "Project Development Process\nWhere we started. Our original goal was simple: put new housing where commutes are shortest. Early on, we also planned for the robust model to protect against uncertain travel times, because traffic and transit delays are a real part of commuting.\nHow the design changed. After our professor reviewed our first formulation, we rethought how the objective measured commute time and moved simple checks, like parcel eligibility, out of the model and into data preprocessing. We also learned that collecting reliable worst-case travel times for 6,000 trips wasn’t realistic in our time frame. After discussing it as a team, we changed the robust model to protect against cost overruns instead. That uncertainty we could actually support with data: the spread between HUD’s cost limits for different building types.\nRoadblocks and how we solved them:\n\nTravel times: we needed a time from every parcel to every job center. We built 6,000 transit travel times from CTA schedule data, matching each parcel to its closest station, and spot-checked them against Google Maps.\nUnits piling onto one site: the first runs put most of the housing on just a few parcels, so we added a cap of 30 units per site to spread it out.\nA budget that didn’t matter: our first budget was so loose it never limited the solution, so we set a realistic $120 million budget that forces real trade-offs.\n\nDid it match our expectations? Not exactly. The final model is smaller and more focused than our first plan. But it’s one we can fully explain, solve, and defend, and the robust results turned out to be one of the most interesting parts of the project."
   },
   {
-    "objectID": "index.html#skills-summary",
-    "href": "index.html#skills-summary",
-    "title": "Daniel Luzcando",
-    "section": "Skills Summary",
-    "text": "Skills Summary\nFluent in Spanish (native) and English\nProgramming: Java, Python\nOptimization & Analytics: linear and integer programming, AMPL, Excel, TableSaw\nTools: Google Colab, Git/GitHub, Microsoft Office, Google Workspace"
+    "objectID": "posts/Chicago-Housing.html#key-features-highlights",
+    "href": "posts/Chicago-Housing.html#key-features-highlights",
+    "title": "Building Closer to Work: Optimizing Affordable Housing in Chicago",
+    "section": "Key Features & Highlights",
+    "text": "Key Features & Highlights\n\nThe base model\n\n\n\nOur MILP minimizes demand-weighted travel time within budget and capacity limits.\n\n\nWhat it does: chooses which parcels to develop and how many units to build on each. The objective adds up each unit’s transit time to every job center, weighted by that center’s share of jobs, so parcels near the biggest job centers score better.\nWhy it matters: this is the core of the project. It turns a city planning question (“where should we build?”) into something a solver can answer exactly.\n\n\nBuilding the data\n\n\n\nPublic city, transit and HUD data supply every model parameter.\n\n\nWhat it does: turns five public data sources into every parameter in the model, including 6,000 transit travel times from CTA schedule data.\nWhy it matters: the model’s answer is only as good as its inputs. Using citable public data makes the results credible. Parcels where housing isn’t allowed get a capacity of zero, leaving 926 buildable units.\n\n\nThe robust constraint (code)\ns.t. robust_budget:\n  sum{i in 1..m}(f[i]*y[i] + c[i]*x[i])\n  + Gamma*pi + sum{i in 1..m} rho[i] &lt;= b;\ns.t. overrun{i in 1..m}:\n  pi + rho[i] &gt;= c_hat[i]*x[i];\nWhat it does: Gamma*pi + sum(rho) is the largest cost overrun that could happen at any 10 sites at once, written in linear form using LP duality.\nWhy it matters: this was the most challenging part of the project. It lets the model plan for the worst case while still being a single MILP that CPLEX can solve:\nCPLEX 22.2.0: optimal solution within tolerance; objective 9018.098872\n3635 branching nodes\n\n\nThe optimal plan\n\n\n\nThe optimal plan places 300 units on 63 sites with a 29-minute average commute.\n\n\nWhat it does: shows the base model’s solution: 300 units on 63 sites, a 29.06-minute average weighted commute, and $117.9M total cost.\nWhy it matters: it shows the model’s logic in action. The solver filled the best-connected sites first, and the 30-unit cap spread the rest across 61 smaller parcels.\n\n\nThe price of robustness\n\n\n\nProtecting the budget costs about one extra minute of commute per unit.\n\n\nWhat it does: compares the base and robust plans. If 10 sites overrun, the base plan would run $5M over budget, while the robust plan stays within $120M.\nWhy it matters: this is our main finding. Protecting the budget only costs about one extra minute of commute per unit (+3.4%), which is cheap insurance for the City."
   },
   {
-    "objectID": "index.html#experience",
-    "href": "index.html#experience",
-    "title": "Daniel Luzcando",
-    "section": "Experience",
-    "text": "Experience\nUniversity of Arkansas Computer Labs | IT Assistant\nAugust 2026 – Present"
+    "objectID": "posts/Chicago-Housing.html#reflection",
+    "href": "posts/Chicago-Housing.html#reflection",
+    "title": "Building Closer to Work: Optimizing Affordable Housing in Chicago",
+    "section": "Reflection",
+    "text": "Reflection\nThe biggest thing I learned is how much of operations research happens before the solver runs. I expected the hard part to be writing the AMPL code. Instead, most of my time went into framing the decision, finding and cleaning data from several different public sources, and making sure every symbol in our formulation meant something real.\nI’m proudest of the work I did understanding and documenting the model. When our professor’s feedback came back, I worked through his notes line by line until I could explain the robust model and its dual, including what each dual variable is actually doing. That part felt impossible at first, and now I can explain it to someone else.\nThe hardest moment was when our robust model changed from travel-time uncertainty to cost uncertainty. I had spent a lot of time on the travel-time version, and at first I didn’t agree with switching. Talking it through with Colton, I realized we needed an uncertainty we could actually support with data in the time we had. Our professor’s advice, to focus on explaining our thought process clearly and stating our limitations honestly instead of perfecting everything, helped me let go of building the “perfect” model. Our failed first runs taught me something too: units piling onto a few sites and a budget that never mattered showed me that a model can be mathematically correct and still give an unrealistic answer.\nI grew a lot in how I approach problems as part of a team: scoping a project to what’s achievable, communicating disagreements calmly, and turning a messy real-world question into a clean mathematical model. I now feel much more confident formulating MILPs, reading solver output, and explaining duality and robust optimization, topics I didn’t understand at all at the start of the semester."
+  },
+  {
+    "objectID": "posts/Chicago-Housing.html#limitations",
+    "href": "posts/Chicago-Housing.html#limitations",
+    "title": "Building Closer to Work: Optimizing Affordable Housing in Chicago",
+    "section": "Limitations",
+    "text": "Limitations\n\nTravel-time uncertainty isn’t modeled. Our robust model protects the budget, not commute times.\nCommutes are averaged, not assigned. Each parcel’s travel time is weighted across all job centers rather than assigning each resident to one job.\nSimplified data. Costs come from HUD limits by building type, we used a 200-parcel sample, and each trip uses one scheduled transit time (8:30 AM).\n\nAI use: we used Claude (Anthropic) to help compute travel times from CTA schedule data, introduce the robust model and its duality-based form, debug AMPL issues, and draft materials. We verified travel times against Google Maps and solved every model version ourselves in AMPL."
   },
   {
     "objectID": "Projects.html",
     "href": "Projects.html",
     "title": "Projects",
     "section": "",
-    "text": "Building Closer to Work: Optimizing Affordable Housing in Chicago\n\n\nA mixed-integer optimization model that chooses which city-owned lots Chicago should build affordable housing on, so residents can reach jobs quickly while the plan stays…\n\n\n\nDaniel Luzcando, Colton Smith\n\n\nDec 3, 2026\n\n\n\n\n\n\nNo matching items"
+    "text": "Building Closer to Work: Optimizing Affordable Housing in Chicago\n\n\nA mixed-integer optimization model that chooses which city-owned lots Chicago should build affordable housing on, so residents can reach jobs quickly while the plan stays…\n\n\n\nDaniel Luzcando, Colton Smith\n\n\nDec 3, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nChampions League Draft: Build Your Dream Team and Simulate the 2025-26 Season\n\n\nA Java web application backed by a SQLite database that lets you draft a team from the top 100 soccer players of the 21st century, research each player’s stats, and simulate…\n\n\n\nDaniel Luzcando, Colton Smith, Michael Schultz\n\n\nDec 8, 2026\n\n\n\n\n\n\nNo matching items"
   }
 ]

@@ -1,0 +1,71 @@
+---
+title: "Champions League Draft: Build Your Dream Team and Simulate the 2025-26 Season"
+author:
+  - "Daniel Luzcando"
+  - "Colton Smith"
+  - "Michael Schultz"
+date: "2026-12-08"
+description: "A Java web application backed by a SQLite database that lets you draft a team from the top 100 soccer players of the 21st century, research each player's stats, and simulate how your squad would perform in the 2025-26 UEFA Champions League."
+image: "1796792803790_image.png"
+categories: [Java, SQL/SQLite, Web Development]
+---
+
+*Team project with [Colton Smith](https://coltonsmith23.github.io/) and [Michael Schultz](https://michael-schultz1.quarto.pub/michael-schultz/) ·INEG 22203: Computing Methods for Industrial Engineers II, Fall 2026*
+
+## Project Summary
+
+For our final project, Colton, Michael and I built a web application where you draft your own soccer team and see how it would have done in the real 2025-26 UEFA Champions League. You build an 11-player squad from the top 100 players of the 21st century, research each player's career before deciding, and then run your team through 10,000 simulated tournaments.
+
+The app is written in **Java** and runs on a **SQLite** database that stores player stats, match history, market values and Champions League results. It combines object-oriented programming, database queries, data analysis and web development in one project.
+
+## How It Works
+
+### 1. Start a draft
+
+![The home page. Clicking "Start New Draft" takes you to the Draft page.](1796792575133_image.png)
+
+### 2. Build your squad
+
+![The Draft page. "Generate Player" queries the database for a random player from the top 100. You can research the player, add him to your squad, or skip him, with only three skips per draft.](1796792600819_image.png)
+
+Your squad has to follow a real formation: **1 goalkeeper, 4 defenders, 3 midfielders and 3 attackers**. If a generated player's position is already full, the app re-rolls, so you only see players you still have room for.
+
+### 3. Research a player before deciding
+
+![The scouting report for Cristiano Ronaldo: his rank, position, peak market value and full match history. Every column can be filtered.](1796792728285_image.png)
+
+![The Performance Analysis section charts any statistic over time. Here: Ronaldo's goals by year.](1796792779236_image.png)
+
+The Research page queries the player's full match history from our database. You can filter every column (date, teams, minutes, goals, assists, cards) and draw charts comparing any two stats, so you can make an informed decision instead of drafting on name alone.
+
+### 4. Complete your squad and simulate
+
+![My completed squad, including Erling Haaland, N'Golo Kanté, Mesut Özil and Thiago Silva. With all 11 players drafted, "Simulate Season" unlocks.](1796792996384_image.png)
+
+![My squad's results: it won the Champions League in 61.0% of the 10,000 simulated seasons, a new record on the site.](1796792932574_image.png)
+
+## How the Simulation Works
+
+When you run the simulation, your squad takes the place of FK Kairat in the real 2025-26 Champions League. It plays Kairat's 8 league-phase games, then continues into the play-offs and knockout rounds, following UEFA's real tournament format.
+
+- **Team strength:** every club gets an attack rating and a defense rating based on its real results this season. Your team's ratings come from the best-ever FIFA ratings of the 11 players you drafted:
+  - **Attack** = 60% forwards + 40% midfielders
+  - **Defense** = 60% defenders + 40% goalkeeper
+- **Matches:** each team's goals are drawn at random, weighted by those ratings, so stronger teams usually win but upsets still happen.
+- **10,000 runs:** a single season involves a lot of luck, so the app simulates the whole tournament 10,000 times and averages the results. The final stats reflect how good your team really is, not one lucky run.
+
+## Reading My Results
+
+My squad averaged **20.3 league points** and finished **2.2nd out of 36** on average. It reached the **top 8 in 97.8%** of seasons, which means skipping the play-offs, and it **won the title in 61.0%** of them. The "Road to the Final" bars show how often the team reached each round: 100% made the Round of 16, but only 61% won the final, because every knockout round adds another chance of an upset.
+
+## Keeping the Data Up to Date
+
+All of the data lives in our SQLite database, built from public **Transfermarkt** datasets (appearances, market values, transfers, games and clubs) and Champions League fixtures and results. A separate updater program refreshes the database automatically once a month. It only keeps rows connected to our top 100 players, so the database stays small and fast. It also uses "upserts", so running it twice never creates duplicate data. After each update, players are re-ranked by a score of **75% peak FIFA rating and 25% peak market value**.
+
+## Reflection
+
+This was the biggest programming project I've worked on so far. Building a full application with two teammates showed me how the pieces of a real program fit together: a database, the Java classes that query it, and the pages the user actually sees. Each part depends on the others, so a small change in one place could break something somewhere else.
+
+I learned a lot about working with data in code: writing SQL queries, connecting a database to Java, and turning raw match records into tables and charts that help someone make a decision. I also learned how much planning a team project needs. With multiple project folders, a large database file and many classes, keeping our code and our GitHub repository organized took real coordination.
+
+Most of all, I now feel much more confident reading and building on a large database, and breaking a big idea ("draft a team and simulate a season") into smaller problems that can actually be programmed.
